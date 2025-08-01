@@ -1,0 +1,179 @@
+<meta name='viewport' content='width=device-width, initial-scale=1'/><!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Feliz Día de la Novia 💖</title>
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+
+  <div class="heart-button" onclick="showCard()">❤️</div>
+
+  <div class="card" id="card">
+    <h2>📜 Feliz Día de la Novia 📜</h2>
+    <p>
+      Mi princesa,<br><br>
+      Hoy es el Día de la Novia, y aunque no estoy para poder abrazarte, besarte ni mirarte a los ojos, quiero que esta carta te llegue con tooodo el amor que te tengo mi Princesa.<br><br>
+      Desde que estoy en la FAP, cada día que paso sin ti se siente más largo, más silencioso. Pero también más lleno de propósito. Porque todo lo que hago, cada esfuerzo, cada sacrificio, es por ti. Por nosotros. Por ese futuro que soñamos juntos… por nuestra hija Mariel, ese pedacito de nosotros que imaginamos, y que me da más fuerzas cuando más las necesito.<br><br>
+      No sabes cuánto te extraño. Extraño tus mensajes, tus risas, tus "te amo" que me hacían sentir muy feliz. Pero más que extrañarte, te pienso. Te pienso en cada momento, como si fueras parte de mi respiración.<br><br>
+      Y aunque la distancia duela, también me recuerda lo fuerte que es lo nuestro. Porque si el amor sobrevive a esto, entonces puede con todo.<br><br>
+      Gracias por ser mi princesa, por creer en mí, por esperarme.<br>
+      Prometo que cuando regrese, recuperaremos el tiempo perdido.<br>
+      Y que todo lo que estoy construyendo aquí, lo hago con la esperanza de que algún día estemos juntos, con Mariel en brazos, y con el corazón lleno de todo lo que soñamos.<br><br>
+      Te amo más de lo que las palabras pueden decir.
+    </p>
+    <div class="signature">Con todo mi corazón,<br>Samir 💖</div>
+  </div>
+
+  <div class="names">Samir y Cielo 💕</div>
+  <div class="clock" id="clock"></div>
+
+  <audio id="romanticMusic" src="tu-musica.mp3" autoplay loop></audio>
+
+  <script src="script.js"></script>
+</body>
+</html><style>body {
+  margin: 0;
+  padding: 0;
+  background: linear-gradient(to bottom, #fff0f5, #ffe6f0);
+  font-family: 'Segoe UI', sans-serif;
+  overflow: hidden;
+  text-align: center;
+}
+
+.heart-button {
+  font-size: 80px;
+  color: red;
+  margin-top: 100px;
+  cursor: pointer;
+  transition: transform 0.5s ease;
+  animation: pulse 1.5s infinite;
+}
+
+@keyframes pulse {
+  0% { transform: scale(1); }
+  50% { transform: scale(1.2); }
+  100% { transform: scale(1); }
+}
+
+.card {
+  display: none;
+  background: #fff8dc;
+  border: 2px solid #d2b48c;
+  border-radius: 20px;
+  padding: 30px;
+  margin: 40px auto;
+  width: 85%;
+  max-width: 600px;
+  box-shadow: 0 0 20px rgba(139, 69, 19, 0.3);
+  font-size: 18px;
+  color: #5c3a21;
+  position: relative;
+  z-index: 2;
+  text-align: left;
+  line-height: 1.6;
+  animation: unroll 2.5s ease forwards;
+  transform-origin: top;
+  transform: scaleY(0);
+}
+
+@keyframes unroll {
+  0% { transform: scaleY(0); opacity: 0; }
+  100% { transform: scaleY(1); opacity: 1; }
+}
+
+.card h2 {
+  text-align: center;
+  color: #a0522d;
+}
+
+.signature {
+  margin-top: 20px;
+  font-style: italic;
+  font-size: 18px;
+  color: #a0522d;
+  text-align: right;
+}
+
+.falling-heart {
+  position: absolute;
+  animation: fall linear infinite;
+  font-size: 25px;
+  z-index: 1;
+  opacity: 0.8;
+}
+
+@keyframes fall {
+  0% {
+    top: -50px;
+    opacity: 1;
+    transform: translateX(0) rotate(0deg);
+  }
+  100% {
+    top: 100vh;
+    opacity: 0;
+    transform: translateX(30px) rotate(360deg);
+  }
+}
+
+.clock {
+  display: none;
+  font-size: 18px;
+  margin-top: 20px;
+  color: #333;
+}
+
+.names {
+  display: none;
+  font-size: 24px;
+  color: #a0522d;
+  margin-top: 10px;
+}
+
+audio {
+  display: none;
+}</style><script>const colors = ["#ff3366", "#ff66cc", "#ff99cc", "#cc0066", "#ff6699", "#ffcccc"];
+
+function showCard() {
+  document.querySelector(".heart-button").style.display = "none";
+  const card = document.getElementById("card");
+  card.style.display = "block";
+  document.querySelector(".clock").style.display = "block";
+  document.querySelector(".names").style.display = "block";
+
+  // Música
+  document.getElementById("romanticMusic").play();
+
+  // Lluvia de corazones
+  for (let i = 0; i < 60; i++) {
+    const heart = document.createElement("div");
+    heart.className = "falling-heart";
+    heart.textContent = "❤️";
+    heart.style.left = Math.random() * 100 + "vw";
+    heart.style.color = colors[Math.floor(Math.random() * colors.length)];
+    heart.style.animationDuration = (Math.random() * 3 + 2) + "s";
+    heart.style.fontSize = (20 + Math.random() * 20) + "px";
+    heart.style.top = "-50px";
+    document.body.appendChild(heart);
+  }
+
+  startClock();
+}
+
+function startClock() {
+  const startDate = new Date("2025-01-02T00:00:00");
+
+  setInterval(() => {
+    const now = new Date();
+    const diff = now - startDate;
+
+    const days = Math.floor(diff / (1000 * 60 * 60 * 24));
+    const hours = Math.floor((diff / (1000 * 60 * 60)) % 24);
+    const minutes = Math.floor((diff / (1000 * 60)) % 60);
+    const seconds = Math.floor((diff / 1000) % 60);
+
+    document.getElementById("clock").innerText = 
+      `Juntos desde hace: ${days} días, ${hours} horas, ${minutes} minutos y ${seconds} segundos.`;
+  }, 1000);
+}</script>
